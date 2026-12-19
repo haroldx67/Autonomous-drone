@@ -9,7 +9,7 @@ Vout = Vin × R2 / (R1 + R2)
 
 B - Cablage
 
-Port ECHO
+* Port ECHO
 
 
 ECHO ──[ R1 = 1 kΩ ]──┬── vers la broche GPIO du Pi
@@ -19,7 +19,7 @@ ECHO ──[ R1 = 1 kΩ ]──┬── vers la broche GPIO du Pi
                      GND
 Le point au milieu va au GPIO. R1 est entre ECHO et ce point. R2 est entre ce point et la masse. Il ne faut pas  inverser les deux résistances car la tension de sortie sera de 1,67 V, trop basse pour être lue de façon fiable.
 
-PORT TRIG 
+* PORT TRIG 
 
 Il peut se brancher sur n'importe quel GPIO libre. TRIG est une simple sortie, donc toutes les broches programmables conviennent, tant qu'elles ne sont pas déjà prises par autre chose.
 
