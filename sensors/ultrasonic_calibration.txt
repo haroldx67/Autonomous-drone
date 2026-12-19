@@ -9,12 +9,26 @@ Vout = Vin × R2 / (R1 + R2)
 
 B - Cablage
 
+Port ECHO
+
+
 ECHO ──[ R1 = 1 kΩ ]──┬── vers la broche GPIO du Pi
                       │
                   [ R2 = 2 kΩ ]
                       │
                      GND
 Le point au milieu va au GPIO. R1 est entre ECHO et ce point. R2 est entre ce point et la masse. Il ne faut pas  inverser les deux résistances car la tension de sortie sera de 1,67 V, trop basse pour être lue de façon fiable.
+
+PORT TRIG 
+
+Il peut se brancher sur n'importe quel GPIO libre. TRIG est une simple sortie, donc toutes les broches programmables conviennent, tant qu'elles ne sont pas déjà prises par autre chose.
+
+Il faut juste éviter:
+GPIO 2 et 3 : I2C, avec des résistances de rappel soudées sur la carte.
+GPIO 14 et 15 : liaison série (UART).
+GPIO 0 et 1 : réservées à l'identification des cartes d'extension.
+GPIO 7 à 11 : SPI, si tu l'utilises.
+Les broches « 5V », « 3V3 » et « GND » : ce ne sont pas des GPIO.
 
 
 C - Illustration       
