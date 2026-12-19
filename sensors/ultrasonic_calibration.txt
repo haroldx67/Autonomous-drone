@@ -1,1 +1,33 @@
 
+Le HC-SR04 est alimenté en 5 V, et sa broche ECHO renvoie un signal de 0 V ou 5 V. Les broches GPIO du Raspberry Pi 5 fonctionnent en 3,3 V et ne supportent pas le 5 V : un signal de 5 V sur une broche peut l'endommager, voire détruire le processeur. Il faut donc ramener les 5 V de ECHO à environ 3,3 V avant l'entrée du Pi.
+
+A - Fonctionnement du pont diviseur de tension
+
+Deux résistances en série, R1 et R2, entre le signal à réduire et la masse. La tension se répartit entre elles proportionnellement à leur valeur. On prélève la sortie au point entre les deux :
+soit on a:
+Vout = Vin × R2 / (R1 + R2)
+
+B - Cablage
+
+ECHO ──[ R1 = 1 kΩ ]──┬── vers la broche GPIO du Pi
+                      │
+                  [ R2 = 2 kΩ ]
+                      │
+                     GND
+Le point au milieu va au GPIO. R1 est entre ECHO et ce point. R2 est entre ce point et la masse. Il ne faut pas  inverser les deux résistances car la tension de sortie sera de 1,67 V, trop basse pour être lue de façon fiable.
+
+
+C - Illustration       
+
+Soit 2 résistances de 1 kΩ et 2 résistances de 2 kΩ.
+R1 (côté ECHO)	R2 (côté GND)
+
+Ainsi on a: 
+
+Vout = Vin × R2 / (R1 + R2)   ; ou Vin vaut 5 V. C'est la tension du signal ECHO du HC-SR04 et Vout est la nouvelle tension de sortie 
+Vout = 5 × 2 / (1 + 2)     
+Vout =3,33 Volts  qui est une tension idéale
+
+
+
+
